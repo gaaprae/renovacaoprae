@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovação 2027/1 – Preciso abrir processo?</title>
+</head>
+<body>
+
+<!-- ================================================================
+     INÍCIO DO BLOCO PARA COLAR NO SITE DA PRAE
+     Copie tudo daqui até "FIM DO BLOCO" e cole no editor do site
+     (em modo HTML / código-fonte). Não depende de nenhum arquivo externo.
+     ================================================================ -->
+<div id="prae-renovacao">
+<style>
+  #prae-renovacao { font-family: Arial, Helvetica, sans-serif; font-size: 17px; line-height: 1.5; color: #1a1a1a; max-width: 720px; margin: 0 auto; box-sizing: border-box; }
+  #prae-renovacao * { box-sizing: border-box; }
+  #prae-renovacao h2 { color: #1F3864; font-size: 26px; margin: 0 0 4px; }
+  #prae-renovacao .sub { color: #555; margin: 0 0 20px; }
+  #prae-renovacao fieldset { border: 1px solid #c9d3e3; border-radius: 10px; padding: 14px 18px 16px; margin: 0 0 16px; background: #f8fafd; }
+  #prae-renovacao legend { font-weight: bold; color: #1F3864; padding: 0 6px; }
+  #prae-renovacao label { display: block; margin: 8px 0 4px; }
+  #prae-renovacao .dica { font-size: 14px; color: #555; margin: 2px 0 0; }
+  #prae-renovacao input[type=number] { width: 110px; font-size: 18px; padding: 6px 8px; border: 1px solid #8c8c8c; border-radius: 6px; }
+  #prae-renovacao .opcoes label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 18px 4px 0; cursor: pointer; }
+  #prae-renovacao .checks label { display: flex; align-items: flex-start; gap: 8px; margin: 6px 0; cursor: pointer; }
+  #prae-renovacao .checks input { margin-top: 4px; flex: 0 0 18px; }
+  #prae-renovacao input[type=radio], #prae-renovacao input[type=checkbox] { width: 18px; height: 18px; }
+  #prae-renovacao .pct { font-weight: bold; margin-top: 8px; }
+  #prae-renovacao .oculto { display: none; }
+  #prae-renovacao button { background: #2F5496; color: #fff; border: 0; border-radius: 8px; font-size: 18px; padding: 12px 22px; cursor: pointer; }
+  #prae-renovacao button:hover, #prae-renovacao button:focus { background: #1F3864; }
+  #prae-renovacao .limpar { background: #fff; color: #2F5496; border: 1px solid #2F5496; margin-left: 8px; }
+  #prae-renovacao .limpar:hover, #prae-renovacao .limpar:focus { background: #eaf1fb; }
+  #prae-renovacao .erro { color: #a4161a; font-weight: bold; margin-top: 10px; }
+  #prae-renovacao .resultado { margin-top: 20px; border-radius: 10px; padding: 16px 20px; border: 2px solid; }
+  #prae-renovacao .resultado h3 { margin: 0 0 8px; font-size: 22px; }
+  #prae-renovacao .resultado ul { margin: 6px 0 0 0; padding-left: 22px; }
+  #prae-renovacao .verde { background: #E2EFDA; border-color: #548235; }
+  #prae-renovacao .amarelo { background: #FFF2CC; border-color: #BF9000; }
+  #prae-renovacao .laranja { background: #FCE4D6; border-color: #C55A11; }
+  #prae-renovacao .aviso { font-size: 14px; color: #555; margin-top: 14px; }
+</style>
+
+<h2>Preciso abrir processo?</h2>
+<p class="sub">Renovação dos auxílios estudantis – semestre 2027/1. Responda às perguntas e veja se você precisa abrir processo no SEI.</p>
+
+<div id="pr-form">
+  <fieldset>
+    <legend>1. Seu desempenho em 2026/2</legend>
+    <label for="pr-mat">Em quantas disciplinas você estava matriculada/o em 2026/2?</label>
+    <input type="number" id="pr-mat" min="1" max="30" inputmode="numeric">
+    <p class="dica">Conte as disciplinas do seu histórico ativo no SIGA. Disciplinas trancadas não entram.</p>
+    <label for="pr-apr">Em quantas você foi aprovada/o?</label>
+    <input type="number" id="pr-apr" min="0" max="30" inputmode="numeric">
+    <p class="pct" id="pr-pct" aria-live="polite"></p>
+  </fieldset>
+
+  <fieldset id="pr-bloco-baixo" class="oculto">
+    <legend>2. Mais duas perguntas</legend>
+    <p id="pr-q-rmf-txt" style="margin:4px 0">Em 2026/2, você teve alguma <strong>reprovação por média e falta (RMF)</strong>?</p>
+    <div class="opcoes" role="radiogroup" aria-labelledby="pr-q-rmf-txt">
+      <label><input type="radio" name="pr-rmf" value="sim"> Sim</label>
+      <label><input type="radio" name="pr-rmf" value="nao"> Não</label>
+    </div>
+    <p id="pr-q-ant-txt" style="margin:12px 0 4px">Em <strong>2026/1</strong>, o seu aproveitamento também foi <strong>menor que 70%</strong>?</p>
+    <div class="opcoes" role="radiogroup" aria-labelledby="pr-q-ant-txt">
+      <label><input type="radio" name="pr-ant" value="sim"> Sim</label>
+      <label><input type="radio" name="pr-ant" value="nao"> Não</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="checks">
+    <legend id="pr-leg-outras">3. Alguma destas situações vale para você? (marque todas que se aplicam)</legend>
+    <label><input type="checkbox" id="pr-moradia"> Recebo Auxílio Moradia</label>
+    <label><input type="checkbox" id="pr-renda"> A renda ou a composição da minha família mudou (emprego, desemprego, estágio remunerado, casamento, pensão, herança etc.)</label>
+    <label><input type="checkbox" id="pr-bolsa"> Passei a receber outra bolsa que ainda não informei à PRAE</label>
+    <label><input type="checkbox" id="pr-rga"> Mudei de curso ou de RGA e ainda não avisei a PRAE</label>
+    <label><input type="checkbox" id="pr-matr"> Estou matriculada/o em menos de 3 disciplinas em 2027/1 (sem ser por TCC, estágio ou plano de estudos aprovado pelo Colegiado)</label>
+    <label><input type="checkbox" id="pr-cancelar"> Não quero mais continuar no Programa de Assistência Estudantil</label>
+  </fieldset>
+
+  <button type="button" id="pr-ver">Preciso abrir processo?</button>
+  <button type="button" class="limpar" id="pr-limpar">Limpar</button>
+  <p class="erro" id="pr-erro" role="alert"></p>
+</div>
+
+<div id="pr-res" aria-live="polite"></div>
+
+<script>
+(function () {
+  var PRAZO = "de 18/12/2026 a 05/03/2027";
+  var TERMO = "de 15/03 a 18/03/2027";
+  var $ = function (id) { return document.getElementById(id); };
+  var radio = function (n) { var r = document.querySelector('#prae-renovacao input[name="' + n + '"]:checked'); return r ? r.value : null; };
+
+  // Regras do edital: R = 70% ou mais; P = 30% ou menos; A = mais de 30% e menos de 70%.
+  function faixa(n, a) { if (a * 10 >= 7 * n) return "R"; if (a * 10 <= 3 * n) return "P"; return "A"; }
+  function fmt(n, a) { var x = a * 100 / n; return (Math.round(x) === x ? x : x.toFixed(1)).toString().replace(".", ",") + "%"; }
+
+  function avaliar(d) {
+    var f = faixa(d.n, d.a), r = {};
+    if (f === "R") { r.cor = "verde"; r.motivo = "Seu aproveitamento foi de 70% ou mais. Por causa do desempenho, você não precisa abrir processo."; r.desempenho = null; }
+    else if (d.ant) { r.cor = "laranja"; r.motivo = "Você teve aproveitamento abaixo de 70% em dois semestres seguidos (reincidência). Abra o Processo de Renovação explicando o motivo e enviando documentos. Na análise, a equipe vai considerar a sua participação no Acompanhamento Acadêmico, se você foi chamada/o."; r.desempenho = "reincidência"; }
+    else if (f === "P") { r.cor = "laranja"; r.motivo = "Seu aproveitamento foi de 30% ou menos. Abra o Processo de Renovação explicando o motivo e enviando documentos que comprovem a sua situação."; r.desempenho = "aproveitamento de 30% ou menos"; }
+    else if (d.rmf) { r.cor = "laranja"; r.motivo = "Seu aproveitamento ficou entre 30% e 70% e você teve reprovação por média e falta (RMF). Abra o Processo de Renovação explicando o motivo e enviando documentos."; r.desempenho = "aproveitamento entre 30% e 70% com RMF"; }
+    else { r.cor = "amarelo"; r.motivo = "Seu aproveitamento ficou entre 30% e 70%, só com reprovação por média (RM). Por causa do desempenho, você não precisa abrir processo. Pelas regras do edital, estudantes nessa situação são indicadas/os ao Acompanhamento Acadêmico: confira o resultado preliminar em 15/03/2027 e, se você for indicada/o, assine o Termo de Adesão no SEI " + TERMO + "."; r.desempenho = null; }
+
+    var renov = [], atualiz = false;
+    if (r.desempenho) renov.push("justificativa do desempenho (" + r.desempenho + ")");
+    if (d.moradia) renov.push("prestação de contas do Auxílio Moradia (agosto/2026 a fevereiro/2027)");
+    if (d.bolsa) renov.push("informar a outra bolsa, com valor e período");
+    if (d.rga) renov.push("informar a mudança de curso ou de RGA");
+    if (d.matr) renov.push("justificar a matrícula em menos de 3 disciplinas");
+    if (d.cancelar) renov.push("pedir o cancelamento da participação no Programa");
+    if (d.renda) atualiz = true;
+    r.renov = renov; r.atualiz = atualiz; r.faixa = f;
+    r.precisa = renov.length > 0 || atualiz;
+    if (!r.precisa) r.cor = (f === "R") ? "verde" : r.cor;
+    else if (r.cor !== "laranja") r.cor = "laranja";
+    r.titulo = r.precisa ? "Você precisa abrir processo no SEI" : "Você não precisa abrir processo";
+    return r;
+  }
+  window.praeAvaliarRenovacao = avaliar; // usado só para testes
+
+  function ler() {
+    var n = parseInt($("pr-mat").value, 10), a = parseInt($("pr-apr").value, 10);
+    return { n: n, a: a, ok: n >= 1 && a >= 0 && a <= n,
+      rmf: radio("pr-rmf") === "sim", ant: radio("pr-ant") === "sim",
+      moradia: $("pr-moradia").checked, renda: $("pr-renda").checked, bolsa: $("pr-bolsa").checked,
+      rga: $("pr-rga").checked, matr: $("pr-matr").checked, cancelar: $("pr-cancelar").checked };
+  }
+
+  function atualizarParcial() {
+    var d = ler();
+    if (!d.ok) { $("pr-pct").textContent = ""; $("pr-bloco-baixo").classList.add("oculto"); return; }
+    $("pr-pct").textContent = "Seu aproveitamento: " + fmt(d.n, d.a);
+    $("pr-bloco-baixo").classList.toggle("oculto", faixa(d.n, d.a) === "R");
+  }
+
+  function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
+
+  function mostrar() {
+    var d = ler(); $("pr-erro").textContent = ""; $("pr-res").innerHTML = "";
+    if (isNaN(d.n) || isNaN(d.a)) { $("pr-erro").textContent = "Preencha o número de disciplinas matriculadas e aprovadas."; return; }
+    if (!d.ok) { $("pr-erro").textContent = "Confira os números: as aprovadas não podem ser mais que as matriculadas, e é preciso ter pelo menos 1 matriculada."; return; }
+    if (faixa(d.n, d.a) !== "R" && (radio("pr-rmf") === null || radio("pr-ant") === null)) { $("pr-erro").textContent = "Responda às duas perguntas do item 2."; return; }
+    var r = avaliar(d);
+    var h = '<div class="resultado ' + r.cor + '"><h3>' + esc(r.titulo) + '</h3>';
+    h += '<p style="margin:0">Aproveitamento em 2026/2: <strong>' + fmt(d.n, d.a) + '</strong> (' + d.a + ' de ' + d.n + ').</p>';
+    h += '<p>' + esc(r.motivo) + '</p>';
+    if (r.renov.length || r.atualiz) {
+      h += '<p style="margin-bottom:0"><strong>O que você precisa fazer, ' + PRAZO + ':</strong></p><ul>';
+      if (r.renov.length) h += '<li>Abrir <strong>um</strong> Processo de Renovação no SEI para: ' + r.renov.map(esc).join("; ") + '.</li>';
+      if (r.atualiz) h += '<li>Abrir um <strong>Processo de Atualização Cadastral</strong> no SEI, com os documentos que comprovam a mudança na renda ou na família.</li>';
+      h += '</ul>';
+    }
+    h += '<p style="margin-bottom:0"><strong>Importante:</strong> esta ferramenta indica apenas se você precisa abrir processo. Ela <strong>não antecipa o resultado</strong> da renovação. A situação de cada estudante só é definida no <strong>resultado preliminar (15/03/2027)</strong> e no <strong>resultado final (19/03/2027)</strong>, publicados nos sites da PRAE/SAE.</p>';
+    h += '</div><p class="aviso">Em caso de dúvida, consulte o edital ou fale com a PRAE/SAE do seu campus.</p>';
+    $("pr-res").innerHTML = h;
+    try { $("pr-res").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (x) {}
+  }
+
+  $("pr-mat").addEventListener("input", atualizarParcial);
+  $("pr-apr").addEventListener("input", atualizarParcial);
+  $("pr-ver").addEventListener("click", mostrar);
+  $("pr-limpar").addEventListener("click", function () {
+    var ins = document.querySelectorAll("#prae-renovacao input");
+    for (var i = 0; i < ins.length; i++) { if (ins[i].type === "number") ins[i].value = ""; else ins[i].checked = false; }
+    $("pr-res").innerHTML = ""; $("pr-erro").textContent = ""; atualizarParcial(); });
+})();
+</script>
+</div>
+<!-- ================================================================
+     FIM DO BLOCO
+     ================================================================ -->
+
+</body>
+</html>
