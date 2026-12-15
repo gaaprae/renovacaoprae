@@ -41,6 +41,13 @@
   #prae-renovacao .amarelo { background: #FFF2CC; border-color: #BF9000; }
   #prae-renovacao .laranja { background: #FCE4D6; border-color: #C55A11; }
   #prae-renovacao .aviso { font-size: 14px; color: #555; margin-top: 14px; }
+  #prae-renovacao .contatos { margin-top: 28px; border-top: 2px solid #c9d3e3; padding-top: 16px; }
+  #prae-renovacao .contatos h3 { color: #1F3864; font-size: 20px; margin: 0 0 10px; }
+  #prae-renovacao .campi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  #prae-renovacao .campus { border: 1px solid #c9d3e3; border-radius: 10px; padding: 12px 14px; background: #f8fafd; font-size: 15px; }
+  #prae-renovacao .campus strong { display: block; color: #1F3864; font-size: 16px; margin-bottom: 4px; }
+  #prae-renovacao .campus p { margin: 3px 0; overflow-wrap: anywhere; }
+  #prae-renovacao .campus a { color: #2F5496; }
 </style>
 
 <h2>Preciso abrir processo?</h2>
@@ -59,7 +66,7 @@
 
   <fieldset id="pr-bloco-baixo" class="oculto">
     <legend>2. Mais duas perguntas</legend>
-    <p id="pr-q-rmf-txt" style="margin:4px 0">Em 2026/2, você teve alguma <strong>reprovação por média e falta (RMF)</strong>?</p>
+    <p id="pr-q-rmf-txt" style="margin:4px 0">Em 2026/2, você teve alguma <strong>reprovação por falta (RF)</strong> ou <strong>por média e falta (RMF)</strong>?</p>
     <div class="opcoes" role="radiogroup" aria-labelledby="pr-q-rmf-txt">
       <label><input type="radio" name="pr-rmf" value="sim"> Sim</label>
       <label><input type="radio" name="pr-rmf" value="nao"> Não</label>
@@ -73,11 +80,11 @@
 
   <fieldset class="checks">
     <legend id="pr-leg-outras">3. Alguma destas situações vale para você? (marque todas que se aplicam)</legend>
-    <label><input type="checkbox" id="pr-moradia"> Recebo Auxílio Moradia</label>
+    <label><input type="checkbox" id="pr-moradia"> Recebo Auxílio Moradia (em dinheiro)</label>
     <label><input type="checkbox" id="pr-renda"> A renda ou a composição da minha família mudou (emprego, desemprego, estágio remunerado, casamento, pensão, herança etc.)</label>
     <label><input type="checkbox" id="pr-bolsa"> Passei a receber outra bolsa que ainda não informei à PRAE</label>
     <label><input type="checkbox" id="pr-rga"> Mudei de curso ou de RGA e ainda não avisei a PRAE</label>
-    <label><input type="checkbox" id="pr-matr"> Estou matriculada/o em menos de 3 disciplinas em 2027/1 (sem ser por TCC, estágio ou plano de estudos aprovado pelo Colegiado)</label>
+    <label><input type="checkbox" id="pr-matr"> Em 2027/1, estou matriculada/o em menos disciplinas do que o necessário para concluir o curso no tempo previsto no PPC (sem ser por TCC, estágio ou plano de estudos aprovado pelo Colegiado)</label>
     <label><input type="checkbox" id="pr-cancelar"> Não quero mais continuar no Programa de Assistência Estudantil</label>
   </fieldset>
 
@@ -88,10 +95,38 @@
 
 <div id="pr-res" aria-live="polite"></div>
 
+<div class="contatos">
+  <h3>Fale com a PRAE/SAE do seu campus</h3>
+  <div class="campi">
+    <div class="campus"><strong>Campus Araguaia</strong>
+      <p>E-mail: <a href="mailto:sae.cua@ufmt.br">sae.cua@ufmt.br</a></p>
+      <p>Telefone: (66) 3402-0742</p>
+      <p>Site: <a href="https://ufmt.br/unidade/saecua" target="_blank" rel="noopener">ufmt.br/unidade/saecua</a></p>
+    </div>
+    <div class="campus"><strong>Campus Cuiabá</strong>
+      <p>E-mail: <a href="mailto:prae@ufmt.br">prae@ufmt.br</a></p>
+      <p>WhatsApp: <a href="https://wa.me/556536158175" target="_blank" rel="noopener">(65) 3615-8175</a> (Secretaria da PRAE)</p>
+      <p>WhatsApp: <a href="https://wa.me/556536158177" target="_blank" rel="noopener">(65) 3615-8177</a> (Gerência de Acompanhamento Acadêmico)</p>
+      <p>Instagram: <a href="https://instagram.com/prae.ufmt" target="_blank" rel="noopener">@prae.ufmt</a></p>
+      <p>Site: <a href="https://www.ufmt.br/pro-reitoria/prae" target="_blank" rel="noopener">ufmt.br/pro-reitoria/prae</a></p>
+    </div>
+    <div class="campus"><strong>Campus Sinop</strong>
+      <p>E-mail: <a href="mailto:sae.cus@ufmt.br">sae.cus@ufmt.br</a></p>
+      <p>WhatsApp: <a href="https://wa.me/556635333145" target="_blank" rel="noopener">(66) 3533-3145</a></p>
+      <p>Site: <a href="https://ufmt.br/unidade/sae" target="_blank" rel="noopener">ufmt.br/unidade/sae</a></p>
+    </div>
+    <div class="campus"><strong>Campus Várzea Grande</strong>
+      <p>E-mail: <a href="mailto:sae.cuvg@ufmt.br">sae.cuvg@ufmt.br</a></p>
+      <p>Telefone e WhatsApp: <a href="https://wa.me/556536158124" target="_blank" rel="noopener">(65) 3615-8124</a></p>
+      <p>Site: <a href="https://www.ufmt.br/unidade/saevg" target="_blank" rel="noopener">ufmt.br/unidade/saevg</a></p>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
-  var PRAZO = "de 18/12/2026 a 05/03/2027";
-  var TERMO = "de 15/03 a 18/03/2027";
+  var PRAZO = "de 17/12/2026 a 05/03/2027";
+  var TERMO = "de 11/03 a 14/03/2027";
   var $ = function (id) { return document.getElementById(id); };
   var radio = function (n) { var r = document.querySelector('#prae-renovacao input[name="' + n + '"]:checked'); return r ? r.value : null; };
 
@@ -102,17 +137,17 @@
   function avaliar(d) {
     var f = faixa(d.n, d.a), r = {};
     if (f === "R") { r.cor = "verde"; r.motivo = "Seu aproveitamento foi de 70% ou mais. Por causa do desempenho, você não precisa abrir processo."; r.desempenho = null; }
-    else if (d.ant) { r.cor = "laranja"; r.motivo = "Você teve aproveitamento abaixo de 70% em dois semestres seguidos (reincidência). Abra o Processo de Renovação explicando o motivo e enviando documentos. Na análise, a equipe vai considerar a sua participação no Acompanhamento Acadêmico, se você foi chamada/o."; r.desempenho = "reincidência"; }
+    else if (d.ant) { r.cor = "laranja"; r.motivo = "Você teve aproveitamento abaixo de 70% em dois semestres seguidos (reincidência). Abra o Processo de Renovação explicando o motivo e enviando documentos. Na análise, a equipe vai considerar a sua participação no Programa de Acompanhamento Acadêmico (PAA), se você foi chamada/o."; r.desempenho = "reincidência"; }
     else if (f === "P") { r.cor = "laranja"; r.motivo = "Seu aproveitamento foi de 30% ou menos. Abra o Processo de Renovação explicando o motivo e enviando documentos que comprovem a sua situação."; r.desempenho = "aproveitamento de 30% ou menos"; }
-    else if (d.rmf) { r.cor = "laranja"; r.motivo = "Seu aproveitamento ficou entre 30% e 70% e você teve reprovação por média e falta (RMF). Abra o Processo de Renovação explicando o motivo e enviando documentos."; r.desempenho = "aproveitamento entre 30% e 70% com RMF"; }
-    else { r.cor = "amarelo"; r.motivo = "Seu aproveitamento ficou entre 30% e 70%, só com reprovação por média (RM). Por causa do desempenho, você não precisa abrir processo. Pelas regras do edital, estudantes nessa situação são indicadas/os ao Acompanhamento Acadêmico: confira o resultado preliminar em 15/03/2027 e, se você for indicada/o, assine o Termo de Adesão no SEI " + TERMO + "."; r.desempenho = null; }
+    else if (d.rmf) { r.cor = "laranja"; r.motivo = "Seu aproveitamento ficou entre 30% e 70% e você teve reprovação por falta (RF) ou por média e falta (RMF). Abra o Processo de Renovação explicando o motivo e enviando documentos."; r.desempenho = "aproveitamento entre 30% e 70% com RF ou RMF"; }
+    else { r.cor = "amarelo"; r.motivo = "Seu aproveitamento ficou entre 30% e 70%, só com reprovação por média (RM). Por causa do desempenho, você não precisa abrir processo. Pelas regras do edital, estudantes nessa situação são indicadas/os ao Programa de Acompanhamento Acadêmico (PAA): confira o resultado preliminar em 10/03/2027 e, se você for indicada/o, assine no SEI o Termo de Adesão ao Programa de Acompanhamento Acadêmico " + TERMO + "."; r.desempenho = null; }
 
     var renov = [], atualiz = false;
     if (r.desempenho) renov.push("justificativa do desempenho (" + r.desempenho + ")");
-    if (d.moradia) renov.push("prestação de contas do Auxílio Moradia (agosto/2026 a fevereiro/2027)");
+    if (d.moradia) renov.push("prestação de contas do Auxílio Moradia (aluguéis de agosto/2026 a fevereiro/2027), que só pode ser protocolada de 01/02 a 05/03/2027");
     if (d.bolsa) renov.push("informar a outra bolsa, com valor e período");
     if (d.rga) renov.push("informar a mudança de curso ou de RGA");
-    if (d.matr) renov.push("justificar a matrícula em menos de 3 disciplinas");
+    if (d.matr) renov.push("justificar a matrícula em número de disciplinas insuficiente para concluir o curso no tempo previsto no PPC");
     if (d.cancelar) renov.push("pedir o cancelamento da participação no Programa");
     if (d.renda) atualiz = true;
     r.renov = renov; r.atualiz = atualiz; r.faixa = f;
@@ -153,11 +188,11 @@
     if (r.renov.length || r.atualiz) {
       h += '<p style="margin-bottom:0"><strong>O que você precisa fazer, ' + PRAZO + ':</strong></p><ul>';
       if (r.renov.length) h += '<li>Abrir <strong>um</strong> Processo de Renovação no SEI para: ' + r.renov.map(esc).join("; ") + '.</li>';
-      if (r.atualiz) h += '<li>Abrir um <strong>Processo de Atualização Cadastral</strong> no SEI, com os documentos que comprovam a mudança na renda ou na família.</li>';
+      if (r.atualiz) h += '<li>Abrir um <strong>Processo de Atualização do Cadastramento na Assistência Estudantil</strong> no SEI, com os documentos que comprovam a mudança na renda ou na família.</li>';
       h += '</ul>';
     }
-    h += '<p style="margin-bottom:0"><strong>Importante:</strong> esta ferramenta indica apenas se você precisa abrir processo. Ela <strong>não antecipa o resultado</strong> da renovação. A situação de cada estudante só é definida no <strong>resultado preliminar (15/03/2027)</strong> e no <strong>resultado final (19/03/2027)</strong>, publicados nos sites da PRAE/SAE.</p>';
-    h += '</div><p class="aviso">Em caso de dúvida, consulte o edital ou fale com a PRAE/SAE do seu campus.</p>';
+    h += '<p style="margin-bottom:0"><strong>Importante:</strong> esta ferramenta indica apenas se você precisa abrir processo. Ela <strong>não antecipa o resultado</strong> da renovação. A situação de cada estudante só é definida no <strong>resultado preliminar (10/03/2027)</strong> e no <strong>resultado final (16/03/2027)</strong>, publicados nos sites da PRAE/SAE.</p>';
+    h += '</div><p class="aviso">Ficou com dúvida? Consulte o edital ou fale com a PRAE/SAE do seu campus (contatos abaixo).</p>';
     $("pr-res").innerHTML = h;
     try { $("pr-res").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (x) {}
   }
