@@ -40,6 +40,17 @@
   #prae-renovacao .verde { background: #E2EFDA; border-color: #548235; }
   #prae-renovacao .amarelo { background: #FFF2CC; border-color: #BF9000; }
   #prae-renovacao .laranja { background: #FCE4D6; border-color: #C55A11; }
+  #prae-renovacao .pr-sub { font-size: 18px; font-weight: bold; margin: 0 0 12px; }
+  #prae-renovacao .pr-rotulo { font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .5px; color: #444; margin: 14px 0 6px; }
+  #prae-renovacao .pr-linha { background: #fff; border-radius: 8px; padding: 10px 12px; margin: 0 0 8px; border: 1px solid rgba(0,0,0,.12); }
+  #prae-renovacao .pr-linha-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #prae-renovacao .pr-linha p { margin: 6px 0 0; font-size: 15px; }
+  #prae-renovacao .pr-chip { font-size: 13px; font-weight: bold; border-radius: 999px; padding: 3px 12px; color: #fff; white-space: nowrap; }
+  #prae-renovacao .pr-chip.sim { background: #A8470B; }
+  #prae-renovacao .pr-chip.nao { background: #3F6B27; }
+  #prae-renovacao .pr-fazer { background: #fff; border: 2px solid #C55A11; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+  #prae-renovacao .pr-fazer ol { margin: 0; padding-left: 22px; }
+  #prae-renovacao .pr-fazer li { margin: 4px 0; }
   #prae-renovacao .aviso { font-size: 14px; color: #555; margin-top: 14px; }
   #prae-renovacao .contatos { margin-top: 28px; border-top: 2px solid #c9d3e3; padding-top: 16px; }
   #prae-renovacao .contatos h3 { color: #1F3864; font-size: 20px; margin: 0 0 10px; }
@@ -55,7 +66,7 @@
 
 <div id="pr-form">
   <fieldset>
-    <legend>1. Seu desempenho em 2026/2</legend>
+    <legend>1. Seu desempenho acadêmico em 2026/2</legend>
     <label for="pr-mat">Em quantas disciplinas você estava matriculada/o em 2026/2?</label>
     <input type="number" id="pr-mat" min="1" max="30" inputmode="numeric">
     <p class="dica">Conte as disciplinas do seu histórico ativo no SIGA. Disciplinas trancadas não entram.</p>
@@ -134,27 +145,66 @@
   function faixa(n, a) { if (a * 10 >= 7 * n) return "R"; if (a * 10 <= 3 * n) return "P"; return "A"; }
   function fmt(n, a) { var x = a * 100 / n; return (Math.round(x) === x ? x : x.toFixed(1)).toString().replace(".", ",") + "%"; }
 
-  function avaliar(d) {
-    var f = faixa(d.n, d.a), r = {};
-    if (f === "R") { r.cor = "verde"; r.motivo = "Seu aproveitamento foi de 70% ou mais. Por causa do desempenho, você não precisa abrir processo."; r.desempenho = null; }
-    else if (d.ant) { r.cor = "laranja"; r.motivo = "Você teve aproveitamento abaixo de 70% em dois semestres seguidos (reincidência). Abra o Processo de Renovação explicando o motivo e enviando documentos. Na análise, a equipe vai considerar a sua participação no Programa de Acompanhamento Acadêmico (PAA), se você foi chamada/o."; r.desempenho = "reincidência"; }
-    else if (f === "P") { r.cor = "laranja"; r.motivo = "Seu aproveitamento foi de 30% ou menos. Abra o Processo de Renovação explicando o motivo e enviando documentos que comprovem a sua situação."; r.desempenho = "aproveitamento de 30% ou menos"; }
-    else if (d.rmf) { r.cor = "laranja"; r.motivo = "Seu aproveitamento ficou entre 30% e 70% e você teve reprovação por falta (RF) ou por média e falta (RMF). Abra o Processo de Renovação explicando o motivo e enviando documentos."; r.desempenho = "aproveitamento entre 30% e 70% com RF ou RMF"; }
-    else { r.cor = "amarelo"; r.motivo = "Seu aproveitamento ficou entre 30% e 70%, só com reprovação por média (RM). Por causa do desempenho, você não precisa abrir processo. Pelas regras do edital, estudantes nessa situação são indicadas/os ao Programa de Acompanhamento Acadêmico (PAA): confira o resultado preliminar em 10/03/2027 e, se você for indicada/o, assine no SEI o Termo de Adesão ao Programa de Acompanhamento Acadêmico " + TERMO + "."; r.desempenho = null; }
+  function juntar(l) { return l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
 
-    var renov = [], atualiz = false;
-    if (r.desempenho) renov.push("justificativa do desempenho (" + r.desempenho + ")");
-    if (d.moradia) renov.push("prestação de contas do Auxílio Moradia (aluguéis de agosto/2026 a fevereiro/2027), que só pode ser protocolada de 01/02 a 05/03/2027");
-    if (d.bolsa) renov.push("informar a outra bolsa, com valor e período");
-    if (d.rga) renov.push("informar a mudança de curso ou de RGA");
-    if (d.matr) renov.push("justificar a matrícula em número de disciplinas insuficiente para concluir o curso no tempo previsto no PPC");
-    if (d.cancelar) renov.push("pedir o cancelamento da participação no Programa");
-    if (d.renda) atualiz = true;
-    r.renov = renov; r.atualiz = atualiz; r.faixa = f;
-    r.precisa = renov.length > 0 || atualiz;
-    if (!r.precisa) r.cor = (f === "R") ? "verde" : r.cor;
-    else if (r.cor !== "laranja") r.cor = "laranja";
-    r.titulo = r.precisa ? "Você precisa abrir processo no SEI" : "Você não precisa abrir processo";
+  function avaliar(d) {
+    var f = faixa(d.n, d.a), r = { faixa: f };
+    var pct = fmt(d.n, d.a);
+    // 1) Desempenho
+    if (f === "R") {
+      r.desOk = true; r.cor = "verde";
+      r.desTxt = "Aproveitamento de 70% ou mais: o desempenho acadêmico não exige processo.";
+    } else if (d.ant) {
+      r.desOk = false; r.desMotivo = "reincidência em baixo desempenho acadêmico";
+      r.desTxt = "Aproveitamento abaixo de 70% em dois semestres seguidos (reincidência): é preciso justificar no Processo de Renovação, com documentos. Na análise, a equipe vai considerar a sua participação no Programa de Acompanhamento Acadêmico (PAA), se você foi chamada/o.";
+    } else if (f === "P") {
+      r.desOk = false; r.desMotivo = "aproveitamento de 30% ou menos";
+      r.desTxt = "Aproveitamento de 30% ou menos: é preciso justificar no Processo de Renovação, com documentos.";
+    } else if (d.rmf) {
+      r.desOk = false; r.desMotivo = "aproveitamento entre 30% e 70% com RF ou RMF";
+      r.desTxt = "Aproveitamento entre 30% e 70% com reprovação por falta (RF) ou por média e falta (RMF): é preciso justificar no Processo de Renovação, com documentos.";
+    } else {
+      r.desOk = true; r.cor = "amarelo"; r.paa = true;
+      r.desTxt = "Aproveitamento entre 30% e 70%, só com reprovação por média (RM): o desempenho acadêmico não exige processo. Pelas regras do edital, você poderá ser indicada/o ao Programa de Acompanhamento Acadêmico (PAA). Confira o resultado preliminar em 10/03/2027 e, se for indicada/o, assine no SEI o Termo de Adesão " + TERMO + ".";
+    }
+    r.desTitulo = "Desempenho acadêmico em 2026/2 (" + pct + ")";
+
+    // 2) Outras situações marcadas
+    var outros = [];
+    if (d.moradia) outros.push({ nome: "Auxílio Moradia", curto: "prestação de contas do Auxílio Moradia", frase: "de prestação de contas do Auxílio Moradia", proc: "R",
+      txt: "Quem recebe Auxílio Moradia em dinheiro precisa fazer a prestação de contas (comprovantes do aluguel de agosto/2026 a fevereiro/2027) no Processo de Renovação. Prazo próprio: de 01/02 a 05/03/2027." });
+    if (d.renda) outros.push({ nome: "Mudança de renda ou família", curto: "mudança de renda ou família", frase: "de atualização do cadastramento, por causa da mudança de renda ou família", proc: "C",
+      txt: "Abra o Processo de Atualização do Cadastramento na Assistência Estudantil, com os documentos que comprovam a mudança." });
+    if (d.bolsa) outros.push({ nome: "Outra bolsa", curto: "informar outra bolsa", frase: "para informar a outra bolsa", proc: "R",
+      txt: "Informe a bolsa no Processo de Renovação, com valor e período." });
+    if (d.rga) outros.push({ nome: "Mudança de curso ou RGA", curto: "informar mudança de curso ou RGA", frase: "para informar a mudança de curso ou RGA", proc: "R",
+      txt: "Informe a mudança no Processo de Renovação." });
+    if (d.matr) outros.push({ nome: "Matrícula em 2027/1", curto: "justificar a matrícula em 2027/1", frase: "para justificar a matrícula em 2027/1", proc: "R",
+      txt: "Justifique no Processo de Renovação a matrícula em número de disciplinas insuficiente para concluir o curso no tempo previsto no PPC." });
+    if (d.cancelar) outros.push({ nome: "Cancelamento", curto: "pedir o cancelamento", frase: "para pedir o cancelamento", proc: "R",
+      txt: "Peça o cancelamento da participação no Programa de Assistência Estudantil pelo Processo de Renovação." });
+    r.outros = outros;
+
+    // 3) Conclusão
+    var motivos = [];
+    if (!r.desOk) motivos.push(r.desMotivo);
+    outros.forEach(function (o) { motivos.push(o.curto); });
+    r.precisa = motivos.length > 0;
+    r.renov = []; if (!r.desOk) r.renov.push("a justificativa do desempenho acadêmico");
+    outros.forEach(function (o) { if (o.proc === "R") r.renov.push(o.curto); });
+    r.atualiz = !!d.renda;
+    if (r.precisa) {
+      r.cor = "laranja";
+      r.titulo = "Sim, você precisa abrir processo no SEI";
+      r.sub = r.desOk
+        ? "Você não precisa abrir processo por conta do seu desempenho acadêmico, mas precisará abrir processo " + juntar(outros.map(function (o) { return o.frase; })) + "."
+        : "Motivo: " + motivos.join("; ") + ".";
+    } else {
+      r.titulo = "Não, você não precisa abrir processo";
+      r.sub = r.paa
+        ? "Fique atenta/o apenas ao resultado preliminar (10/03/2027): se você for indicada/o ao PAA, assine o Termo de Adesão " + TERMO + "."
+        : "Pelas suas respostas, nenhuma situação do edital exige processo. Acompanhe o resultado preliminar em 10/03/2027.";
+    }
     return r;
   }
   window.praeAvaliarRenovacao = avaliar; // usado só para testes
@@ -176,6 +226,12 @@
 
   function esc(t) { var e = document.createElement("span"); e.textContent = t; return e.innerHTML; }
 
+  function linha(titulo, precisa, txt) {
+    return '<div class="pr-linha"><div class="pr-linha-topo"><strong>' + esc(titulo) + '</strong>' +
+      '<span class="pr-chip ' + (precisa ? 'sim' : 'nao') + '">' + (precisa ? 'Precisa de processo' : 'Não exige processo') + '</span></div>' +
+      '<p>' + esc(txt) + '</p></div>';
+  }
+
   function mostrar() {
     var d = ler(); $("pr-erro").textContent = ""; $("pr-res").innerHTML = "";
     if (isNaN(d.n) || isNaN(d.a)) { $("pr-erro").textContent = "Preencha o número de disciplinas matriculadas e aprovadas."; return; }
@@ -183,15 +239,19 @@
     if (faixa(d.n, d.a) !== "R" && (radio("pr-rmf") === null || radio("pr-ant") === null)) { $("pr-erro").textContent = "Responda às duas perguntas do item 2."; return; }
     var r = avaliar(d);
     var h = '<div class="resultado ' + r.cor + '"><h3>' + esc(r.titulo) + '</h3>';
-    h += '<p style="margin:0">Aproveitamento em 2026/2: <strong>' + fmt(d.n, d.a) + '</strong> (' + d.a + ' de ' + d.n + ').</p>';
-    h += '<p>' + esc(r.motivo) + '</p>';
-    if (r.renov.length || r.atualiz) {
-      h += '<p style="margin-bottom:0"><strong>O que você precisa fazer, ' + PRAZO + ':</strong></p><ul>';
-      if (r.renov.length) h += '<li>Abrir <strong>um</strong> Processo de Renovação no SEI para: ' + r.renov.map(esc).join("; ") + '.</li>';
-      if (r.atualiz) h += '<li>Abrir um <strong>Processo de Atualização do Cadastramento na Assistência Estudantil</strong> no SEI, com os documentos que comprovam a mudança na renda ou na família.</li>';
-      h += '</ul>';
+    h += '<p class="pr-sub">' + esc(r.sub) + '</p>';
+    h += '<p class="pr-rotulo">Item por item</p>';
+    h += linha(r.desTitulo, !r.desOk, r.desTxt);
+    r.outros.forEach(function (o) { h += linha(o.nome, true, o.txt); });
+    if (r.precisa) {
+      h += '<div class="pr-fazer"><p class="pr-rotulo" style="margin-top:0">O que fazer</p><ol>';
+      if (r.renov.length) h += '<li>Abra <strong>um único Processo de Renovação</strong> no SEI e inclua nele: ' + r.renov.map(esc).join("; ") + '.</li>';
+      if (r.atualiz) h += '<li>Abra também um <strong>Processo de Atualização do Cadastramento na Assistência Estudantil</strong>, com os documentos da mudança de renda ou família.</li>';
+      h += '<li>Prazo: ' + (d.moradia && r.renov.length === 1 && !r.atualiz ? 'de 01/02 a 05/03/2027 (prestação de contas do Auxílio Moradia)' : PRAZO + (d.moradia ? ' (a prestação de contas do Auxílio Moradia só a partir de 01/02/2027)' : '')) + '.</li>';
+      if (r.paa) h += '<li>Depois, confira o resultado preliminar (10/03/2027): se você for indicada/o ao PAA, assine também o Termo de Adesão ' + TERMO + '.</li>';
+      h += '</ol></div>';
     }
-    h += '<p style="margin-bottom:0"><strong>Importante:</strong> esta ferramenta indica apenas se você precisa abrir processo. Ela <strong>não antecipa o resultado</strong> da renovação. A situação de cada estudante só é definida no <strong>resultado preliminar (10/03/2027)</strong> e no <strong>resultado final (16/03/2027)</strong>, publicados nos sites da PRAE/SAE.</p>';
+    h += '<p style="margin-bottom:0;font-size:15px"><strong>Importante:</strong> esta ferramenta indica apenas se você precisa abrir processo. Ela <strong>não antecipa o resultado</strong> da renovação, que só é definido no <strong>resultado preliminar (10/03/2027)</strong> e no <strong>resultado final (16/03/2027)</strong>, publicados nos sites da PRAE/SAE.</p>';
     h += '</div><p class="aviso">Ficou com dúvida? Consulte o edital ou fale com a PRAE/SAE do seu campus (contatos abaixo).</p>';
     $("pr-res").innerHTML = h;
     try { $("pr-res").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (x) {}
